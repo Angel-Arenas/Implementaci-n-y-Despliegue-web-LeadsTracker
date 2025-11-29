@@ -1,0 +1,117 @@
+CREATE DATABASE IF NOT EXISTS LeadsTracker;
+USE LeadsTracker;
+
+
+
+
+-- Crear la tabla contactos con todas las restricciones
+CREATE TABLE contactos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    telefono VARCHAR(20) NULL,
+    servicio VARCHAR(100) NOT NULL,
+    fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_fecha_registro (fecha_registro),
+    INDEX idx_servicio (servicio)
+) ENGINE=InnoDB 
+DEFAULT CHARSET=utf8mb4 
+COLLATE=utf8mb4_unicode_ci;
+
+
+
+-- Verificar que la tabla se creó correctamente
+DESCRIBE contactos;
+
+
+
+-- Consultar los datos insertados
+SELECT * FROM contactos ORDER BY fecha_registro DESC;
+
+
+
+
+-- ============================================
+-- SENTENCIAS SQL BÁSICAS - MYSQL WORKBENCH
+-- CRUD: CREATE, READ, UPDATE, DELETE
+-- ============================================
+
+-- ============================================
+-- 1. INSERTAR DATOS (INSERT)
+-- ============================================
+
+-- Insertar 
+INSERT INTO contactos (nombre, email, telefono, servicio) 
+VALUES ('María López', 'maria2@ejemplo.com', '+51 988 777 666', 'Consultoría');
+
+
+-- ============================================
+-- 2. CONSULTAR DATOS (SELECT)
+-- ============================================
+
+-- Seleccionar todos los registros
+SELECT * FROM contactos;
+
+-- Seleccionar campos específicos
+SELECT id, nombre, email, servicio FROM contactos;
+
+-- Seleccionar con condición
+SELECT * FROM contactos WHERE servicio = 'Desarrollo Web';
+
+-- Seleccionar con múltiples condiciones
+SELECT * FROM contactos 
+WHERE servicio = 'Consultoría' AND telefono IS NOT NULL;
+
+-- Ordenar resultados
+SELECT * FROM contactos ORDER BY fecha_registro DESC;
+SELECT * FROM contactos ORDER BY nombre ASC;
+
+-- ============================================
+-- 3. ACTUALIZAR DATOS (UPDATE)
+-- ============================================
+
+-- Actualizar un campo específico
+UPDATE contactos 
+SET telefono = '+51 999 111 222' 
+WHERE id = 1;
+
+-- Actualizar múltiples campos
+UPDATE contactos 
+SET nombre = 'Juan Pérez García', 
+    email = 'juan.perez@ejemplo.com',
+    servicio = 'Desarrollo Web'
+WHERE id = 1;
+
+-- Actualizar basado en una condición
+UPDATE contactos 
+SET servicio = 'Consultoría Avanzada' 
+WHERE servicio = 'Consultoría';
+
+-- Actualizar con NULL
+UPDATE contactos 
+SET telefono = NULL 
+WHERE id = 5;
+
+
+-- ============================================
+-- 4. ELIMINAR DATOS (DELETE)
+-- ============================================
+
+-- Eliminar un registro específico por ID
+DELETE FROM contactos WHERE id = 10;
+
+-- Eliminar registros con condición
+DELETE FROM contactos WHERE email = 'correo@ejemplo.com';
+
+-- Eliminar registros antiguos
+DELETE FROM contactos 
+WHERE fecha_registro < '2023-01-01';
+
+-- Eliminar registros sin teléfono
+DELETE FROM contactos WHERE telefono IS NULL;
+
+
+
+
+
+
